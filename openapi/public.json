@@ -1,0 +1,2704 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.AssetStats": {
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "stats": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Stat"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.Card": {
+      "properties": {
+        "hot": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "prices": {
+          "items": {
+            "$ref": "#/definitions/pokedata.CardPrice"
+          },
+          "type": "array"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "boolean"
+        },
+        "set_code": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "tcgplayer_id": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.CardPrice": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "source": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.DailyAverage": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "sold_price": {
+          "type": "number"
+        },
+        "source": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.FacetCount": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.Listing": {
+      "properties": {
+        "ask_price": {
+          "type": "number"
+        },
+        "asset": {
+          "$ref": "#/definitions/pokedata.ListingAsset"
+        },
+        "buyer_id": {
+          "type": "string"
+        },
+        "certification": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "condition_label": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "custom_title": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grade_label": {
+          "type": "string"
+        },
+        "has_active_accepted_offer": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "marketplace_id": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "reservation_expires_at": {
+          "type": "string"
+        },
+        "reservation_seconds_remaining": {
+          "type": "integer"
+        },
+        "reserved": {
+          "type": "boolean"
+        },
+        "reserved_at": {
+          "type": "string"
+        },
+        "reserved_by_user_id": {
+          "type": "string"
+        },
+        "reserved_payment_intent_id": {
+          "type": "string"
+        },
+        "seller_handle": {
+          "type": "string"
+        },
+        "seller_id": {
+          "description": "The identifiers and flags below are passed through as the public listing\nread serves them. They are empty on search hits that carry no embedded\nlisting document.",
+          "type": "string"
+        },
+        "seller_marketplace_restricted": {
+          "type": "boolean"
+        },
+        "seller_rating": {
+          "type": "number"
+        },
+        "seller_review_count": {
+          "type": "integer"
+        },
+        "shipping_price": {
+          "type": "number"
+        },
+        "show_market_price": {
+          "type": "boolean"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.ListingAsset": {
+      "properties": {
+        "card_id": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.MarketplaceListingResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "listing": {
+          "$ref": "#/definitions/pokedata.Listing"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.MarketplaceSearchResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Listing"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioCard": {
+      "properties": {
+        "card_id": {
+          "type": "integer"
+        },
+        "cost_basis": {
+          "description": "CostBasis is what the owner logged paying for the holding; absent when\nthe owner hides purchase prices.",
+          "type": "number"
+        },
+        "date_modified": {
+          "type": "string"
+        },
+        "grade": {
+          "description": "Grade is the holding's grade as PokeData stores it; absent means ungraded.",
+          "type": "number"
+        },
+        "holding_id": {
+          "description": "HoldingID is the holding row id; DateModified is the row's last-modified\ndate; TCG is the card's game (all as served).",
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "market_value": {
+          "description": "MarketValue is the holding's current value (all copies), in USD.",
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "secret": {
+          "type": "boolean"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "tcg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioDetail": {
+      "properties": {
+        "contest": {
+          "type": "object"
+        },
+        "cost_basis": {
+          "type": "number"
+        },
+        "description": {
+          "type": "string"
+        },
+        "hide_prices": {
+          "type": "boolean"
+        },
+        "market_value": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "portfolio_id": {
+          "type": "string"
+        },
+        "show_realized_gain": {
+          "description": "ShowRealizedGain is the owner's \"show realized gain\" setting and Contest\nthe contest block when the portfolio is entered in one (both as served).",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioProduct": {
+      "properties": {
+        "cost_basis": {
+          "type": "number"
+        },
+        "date_modified": {
+          "type": "string"
+        },
+        "holding_id": {
+          "description": "HoldingID, DateModified and TCG are the holding row id, its last-modified\ndate and the product's game, as served.",
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "market_value": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "set_name": {
+          "type": "string"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioResponse": {
+      "properties": {
+        "card_count": {
+          "type": "integer"
+        },
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/pokedata.PortfolioCard"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "portfolio": {
+          "$ref": "#/definitions/pokedata.PortfolioDetail"
+        },
+        "product_count": {
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pokedata.PortfolioProduct"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioSummary": {
+      "properties": {
+        "card_count": {
+          "type": "integer"
+        },
+        "cost_basis": {
+          "type": "number"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "favorite_count": {
+          "type": "integer"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "hide_prices": {
+          "type": "boolean"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "indexed_at": {
+          "description": "IndexedAt is the timestamp when the record was indexed.",
+          "type": "string"
+        },
+        "like_count": {
+          "type": "integer"
+        },
+        "market_value": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "portfolio_id": {
+          "type": "string"
+        },
+        "portfolio_uuid": {
+          "description": "PortfolioUUID identifies the showcase portfolio record.",
+          "type": "string"
+        },
+        "product_count": {
+          "type": "integer"
+        },
+        "profit_loss": {
+          "type": "number"
+        },
+        "profit_loss_percent": {
+          "type": "number"
+        },
+        "source_updated_at": {
+          "description": "SourceUpdatedAt is the update timestamp provided by the source.",
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "view_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioValuePoint": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfolioValueResponse": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/definitions/pokedata.PortfolioValuePoint"
+          },
+          "type": "array"
+        },
+        "portfolio_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PortfoliosResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "portfolios": {
+          "items": {
+            "$ref": "#/definitions/pokedata.PortfolioSummary"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_results": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.PriceSource": {
+      "properties": {
+        "applies_to": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "code": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.Product": {
+      "properties": {
+        "hot": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "market_value": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "series": {
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.ProductFacetsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "tcgs": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "types": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.ProductsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Product"
+          },
+          "type": "array"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SalesResponse": {
+      "properties": {
+        "asset_type": {
+          "type": "string"
+        },
+        "daily_averages": {
+          "items": {
+            "$ref": "#/definitions/pokedata.DailyAverage"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sales": {
+          "items": {
+            "$ref": "#/definitions/pokedata.SoldListing"
+          },
+          "type": "array"
+        },
+        "tcgplayer": {
+          "items": {
+            "$ref": "#/definitions/pokedata.TCGplayerSale"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SearchFacets": {
+      "properties": {
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "tcgs": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "types": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SearchResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Card"
+          },
+          "type": "array"
+        },
+        "facets": {
+          "$ref": "#/definitions/pokedata.SearchFacets"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "filters": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Product"
+          },
+          "type": "array"
+        },
+        "query": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.Set": {
+      "properties": {
+        "banner_url": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "live": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "series": {
+          "type": "string"
+        },
+        "series_image_url": {
+          "type": "string"
+        },
+        "symbol_url": {
+          "type": "string"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "tile_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SetCardsResponse": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Card"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SetProductsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Product"
+          },
+          "type": "array"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SetResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "price_sources": {
+          "items": {
+            "$ref": "#/definitions/pokedata.StatSource"
+          },
+          "type": "array"
+        },
+        "set": {
+          "$ref": "#/definitions/pokedata.Set"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SetsResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "series": {
+          "type": "string"
+        },
+        "series_list": {
+          "items": {
+            "$ref": "#/definitions/pokedata.FacetCount"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/pokedata.Set"
+          },
+          "type": "array"
+        },
+        "tcg": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SoldListing": {
+      "properties": {
+        "card_id": {
+          "description": "CardID, SetID and ProductID are the PokeData asset ids on the sale row.",
+          "type": "integer"
+        },
+        "date_sold": {
+          "type": "string"
+        },
+        "grade": {
+          "$ref": "#/definitions/pokedata.StatSource"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "marketplace": {
+          "type": "string"
+        },
+        "num_bids": {
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "seller_handle": {
+          "description": "SellerHandle is the marketplace seller handle PokeData records for the\nsale (the eBay seller name), passed through as served.",
+          "type": "string"
+        },
+        "set_id": {
+          "type": "integer"
+        },
+        "sold_price": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.SourcesResponse": {
+      "properties": {
+        "sources": {
+          "items": {
+            "$ref": "#/definitions/pokedata.PriceSource"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.Stat": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "max": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "num_transactions": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "number"
+        },
+        "stddev": {
+          "type": "number"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.StatSource": {
+      "properties": {
+        "currency": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "grader": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "source": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.StatsResponse": {
+      "properties": {
+        "asset_type": {
+          "type": "string"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/pokedata.AssetStats"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.TCG": {
+      "properties": {
+        "has_sealed_products": {
+          "type": "boolean"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.TCGplayerSale": {
+      "properties": {
+        "created_at": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "id": {
+          "description": "ID, CreatedAt and ProductID are the sale row's own id, record-creation\ndate and sealed-product id as served (present on product sold history).",
+          "type": "integer"
+        },
+        "product_id": {
+          "type": "integer"
+        },
+        "sold_price": {
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.TCGsResponse": {
+      "properties": {
+        "tcgs": {
+          "items": {
+            "$ref": "#/definitions/pokedata.TCG"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "verified": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.marketplaceListingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.MarketplaceListingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.marketplaceSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.MarketplaceSearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.portfolioResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.PortfolioResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.portfolioValueResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.PortfolioValueResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.portfoliosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.PortfoliosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.productFacetsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.ProductFacetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.productsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.ProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.salesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SalesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.setCardsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SetCardsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.setProductsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SetProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.setResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SetResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.setsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.sourcesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.SourcesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.statsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.StatsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "pokedata.tcgsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/pokedata.TCGsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/pokedata/card/sales": {
+      "get": {
+        "description": "Returns one page of a card's sold history: daily eBay sold averages per labeled price source (raw, PSA, CGC, BGS grades), matched sold listings (titles and dates; PokeData withholds most individual prices from anonymous readers) and TCGplayer sale points. Later pages return empty lists when history is exhausted.",
+        "operationId": "pokedata-card-sales",
+        "parameters": [
+          {
+            "description": "PokeData card ID",
+            "in": "query",
+            "name": "card_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 18079
+          },
+          {
+            "description": "Zero-based page, 0-1000; defaults to 0",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.salesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PokeData card's sold history",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/card/stats": {
+      "get": {
+        "description": "Returns labeled per-source price statistics (average, median, min, max, standard deviation, transaction count) for up to 50 card IDs: raw, TCGPlayer, CardMkt (EUR), eBay and every PSA/CGC/BGS grade with data.",
+        "operationId": "pokedata-card-stats",
+        "parameters": [
+          {
+            "description": "Comma-separated PokeData card IDs, up to 50",
+            "in": "query",
+            "name": "card_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "18079,18080"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.statsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PokeData card price statistics",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/marketplace/listing": {
+      "get": {
+        "description": "Returns one marketplace listing by its UUID (from /pokedata/marketplace/search): ask and shipping price, status, grade, certification, images, the listed card or product and the seller's public handle and rating.",
+        "operationId": "pokedata-marketplace-listing",
+        "parameters": [
+          {
+            "description": "Listing UUID",
+            "in": "query",
+            "name": "listing_id",
+            "required": true,
+            "type": "string",
+            "x-example": "9cfa538c-e4b4-4520-8b38-50c93ca10352"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.marketplaceListingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PokeData marketplace listing",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/marketplace/search": {
+      "get": {
+        "description": "Searches PokeData's peer-to-peer marketplace for listed cards and sealed products and returns ask price, shipping, grade or condition, certification and the listed asset. A query with no matches returns an empty list.",
+        "operationId": "pokedata-marketplace-search",
+        "parameters": [
+          {
+            "description": "Search text, up to 200 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "charizard"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.marketplaceSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search PokeData marketplace listings",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/portfolio": {
+      "get": {
+        "description": "Returns one public PokeData portfolio by its id (from pokedata-portfolios or a pokedata.io/u/<handle>/p/<portfolio_id> address): name, description, total market value, and every card holding (card id, name, number, set, language, grade, quantity, image, market value) and sealed-product holding (product id, name, type, set, release date, quantity, image, market value). Logged purchase prices are included only when the owner has not hidden them. Private portfolios are reported as not found.",
+        "operationId": "pokedata-portfolio",
+        "parameters": [
+          {
+            "description": "Portfolio id from pokedata-portfolios, or the full pokedata.io/u/<handle>/p/<portfolio_id> address",
+            "in": "query",
+            "name": "portfolio_id",
+            "required": true,
+            "type": "string",
+            "x-example": "SuBoezskRp-Ue-UvO5vqMA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.portfolioResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public PokeData portfolio's holdings",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/portfolio/value": {
+      "get": {
+        "description": "Returns the daily market value chart of one public PokeData portfolio, from the day it was started to today, as the portfolio's public page draws it: one dated USD value per day, oldest first. Take the portfolio id from pokedata-portfolios. Private portfolios are reported as not found.",
+        "operationId": "pokedata-portfolio-value",
+        "parameters": [
+          {
+            "description": "Portfolio id from pokedata-portfolios, or the full pokedata.io/u/<handle>/p/<portfolio_id> address",
+            "in": "query",
+            "name": "portfolio_id",
+            "required": true,
+            "type": "string",
+            "x-example": "SuBoezskRp-Ue-UvO5vqMA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.portfolioValueResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public PokeData portfolio's daily value history",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/portfolios": {
+      "get": {
+        "description": "Lists the collection portfolios PokeData users made public in the site's showcase, or searches them by name, description or handle, sorted by featured (default), value or views and paged. Each row has the portfolio id (for pokedata-portfolio and pokedata-portfolio-value), the owner's public handle, name, description, card and product counts, market value, view, favorite and like counts and cover images. Purchase prices (cost basis, profit and loss) appear only when the owner has not hidden them. No private portfolio, email or internal user id is returned.",
+        "operationId": "pokedata-portfolios",
+        "parameters": [
+          {
+            "description": "Search text over portfolio names, descriptions and handles, up to 200 characters; omit for the showcase list",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Ordering; defaults to featured",
+            "enum": [
+              "featured",
+              "value",
+              "views"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "views"
+          },
+          {
+            "description": "Page, from 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Portfolios per page, 1 to 100; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.portfoliosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List or search PokeData's public portfolio showcase",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/product/sales": {
+      "get": {
+        "description": "Returns a sealed product's matched eBay sold listings and dated TCGplayer sale prices. PokeData returns the whole history in one response.",
+        "operationId": "pokedata-product-sales",
+        "parameters": [
+          {
+            "description": "PokeData product ID",
+            "in": "query",
+            "name": "product_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 569
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.salesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PokeData sealed product's sold history",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/product/stats": {
+      "get": {
+        "description": "Returns labeled per-source price statistics for up to 50 sealed-product IDs (eBay, TCGPlayer, CardMkt and eBay sold averages where available).",
+        "operationId": "pokedata-product-stats",
+        "parameters": [
+          {
+            "description": "Comma-separated PokeData product IDs, up to 50",
+            "in": "query",
+            "name": "product_ids",
+            "required": true,
+            "type": "string",
+            "x-example": "569"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.statsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PokeData sealed-product price statistics",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/products": {
+      "get": {
+        "description": "Returns sealed products with market values for one TCG or all TCGs. tcg is applied by PokeData; language, type and year mirror the site's products-page filters. Discover current values with /pokedata/products/facets.",
+        "operationId": "pokedata-products",
+        "parameters": [
+          {
+            "description": "Trading-card game; omit for every TCG",
+            "enum": [
+              "Pokemon",
+              "Magic the Gathering",
+              "Yugioh",
+              "One Piece",
+              "Digimon Card Game",
+              "Flesh and Blood",
+              "Union Arena",
+              "MetaZoo",
+              "Lorcana",
+              "Dragon Ball Super Fusion World",
+              "Gundam Card Game",
+              "Star Wars Unlimited",
+              "Sorcery Contested Realm",
+              "Dragon Ball Z TCG",
+              "Grand Archive"
+            ],
+            "in": "query",
+            "name": "tcg",
+            "type": "string",
+            "x-example": "Pokemon"
+          },
+          {
+            "description": "Product language",
+            "enum": [
+              "ENGLISH",
+              "JAPANESE",
+              "CHINESE"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Product type",
+            "enum": [
+              "BATTLEBOX",
+              "BLISTERPACK",
+              "BOOSTERBOX",
+              "BOOSTERPACK",
+              "COLLECTIONBOX",
+              "COLLECTIONCHEST",
+              "DECK",
+              "DECKBUILDBOX",
+              "ELITETRAINERBOX",
+              "JUMBOPACK",
+              "LIMITEDSET",
+              "MISCELLANEOUS",
+              "PINCOLLECTION",
+              "PREMIUMTRAINERBOX",
+              "SHEET",
+              "SPECIALBOX",
+              "SPECIALPACK",
+              "SPECIALSET",
+              "STARTERSET",
+              "STARTPACK",
+              "TIN",
+              "TRAINERCARDCOLLECTION"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Release year, 1990-2100",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Rows per page, 1-500; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Zero-based offset; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.productsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PokeData sealed products",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/products/facets": {
+      "get": {
+        "description": "Returns the live value space with counts for every sealed-product filter (tcg, type, language, year and series) for one TCG or all TCGs, without product rows.",
+        "operationId": "pokedata-products-facets",
+        "parameters": [
+          {
+            "description": "Trading-card game; omit for every TCG",
+            "enum": [
+              "Pokemon",
+              "Magic the Gathering",
+              "Yugioh",
+              "One Piece",
+              "Digimon Card Game",
+              "Flesh and Blood",
+              "Union Arena",
+              "MetaZoo",
+              "Lorcana",
+              "Dragon Ball Super Fusion World",
+              "Gundam Card Game",
+              "Star Wars Unlimited",
+              "Sorcery Contested Realm",
+              "Dragon Ball Z TCG",
+              "Grand Archive"
+            ],
+            "in": "query",
+            "name": "tcg",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.productFacetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover PokeData sealed-product filter values",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/search": {
+      "get": {
+        "description": "Keyword search over PokeData's card or sealed-product index (the site's own search), with tcg, language, set, secret-rare, product type and year filters, name or release-date sorting, paging and live facet counts. An empty q browses the whole index with the filters. total is capped by the index at 10,000.",
+        "operationId": "pokedata-search",
+        "parameters": [
+          {
+            "description": "Search text, up to 200 characters; empty browses",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Index to search; defaults to cards",
+            "enum": [
+              "cards",
+              "products"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Trading-card game filter",
+            "enum": [
+              "Pokemon",
+              "Magic the Gathering",
+              "Yugioh",
+              "One Piece",
+              "Digimon Card Game",
+              "Flesh and Blood",
+              "Union Arena",
+              "MetaZoo",
+              "Lorcana",
+              "Dragon Ball Super Fusion World",
+              "Gundam Card Game",
+              "Star Wars Unlimited",
+              "Sorcery Contested Realm",
+              "Dragon Ball Z TCG",
+              "Grand Archive"
+            ],
+            "in": "query",
+            "name": "tcg",
+            "type": "string"
+          },
+          {
+            "description": "Language filter",
+            "enum": [
+              "ENGLISH",
+              "JAPANESE",
+              "CHINESE"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "PokeData set ID filter",
+            "in": "query",
+            "name": "set_id",
+            "type": "integer",
+            "x-example": 49
+          },
+          {
+            "description": "Cards only: secret rares (true) or not (false)",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "in": "query",
+            "name": "secret",
+            "type": "string"
+          },
+          {
+            "description": "Products only: product type",
+            "enum": [
+              "BATTLEBOX",
+              "BLISTERPACK",
+              "BOOSTERBOX",
+              "BOOSTERPACK",
+              "COLLECTIONBOX",
+              "COLLECTIONCHEST",
+              "DECK",
+              "DECKBUILDBOX",
+              "ELITETRAINERBOX",
+              "JUMBOPACK",
+              "LIMITEDSET",
+              "MISCELLANEOUS",
+              "PINCOLLECTION",
+              "PREMIUMTRAINERBOX",
+              "SHEET",
+              "SPECIALBOX",
+              "SPECIALPACK",
+              "SPECIALSET",
+              "STARTERSET",
+              "STARTPACK",
+              "TIN",
+              "TRAINERCARDCOLLECTION"
+            ],
+            "in": "query",
+            "name": "product_type",
+            "type": "string"
+          },
+          {
+            "description": "Products only: release year, 1990-2100",
+            "in": "query",
+            "name": "year",
+            "type": "integer",
+            "x-example": 2025
+          },
+          {
+            "description": "Sort order; defaults to relevance",
+            "enum": [
+              "relevance",
+              "name_asc",
+              "name_desc",
+              "release_date_desc",
+              "release_date_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page, 1-100; defaults to 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, 1-100; defaults to 20",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search PokeData cards or sealed products by keyword",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/set": {
+      "get": {
+        "description": "Returns one set by its PokeData set ID and the price sources (raw, graded and marketplace) that have price data for it.",
+        "operationId": "pokedata-set",
+        "parameters": [
+          {
+            "description": "PokeData set ID from /pokedata/sets",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 49
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.setResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PokeData set",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/set/cards": {
+      "get": {
+        "description": "Returns every card in one set with its number, rarity flags, TCGplayer ID and labeled per-source average prices (raw, TCGPlayer, CardMkt, eBay and graded where available).",
+        "operationId": "pokedata-set-cards",
+        "parameters": [
+          {
+            "description": "PokeData set ID from /pokedata/sets",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 49
+          },
+          {
+            "description": "Rows per page, 1-500; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Zero-based offset; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.setCardsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a PokeData set's cards with prices",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/set/products": {
+      "get": {
+        "description": "Returns the sealed products (booster boxes, packs, ETBs, tins and more) tied to one set, with current market values.",
+        "operationId": "pokedata-set-products",
+        "parameters": [
+          {
+            "description": "PokeData set ID from /pokedata/sets",
+            "in": "query",
+            "name": "set_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 49
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.setProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a PokeData set's sealed products",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/sets": {
+      "get": {
+        "description": "Returns one TCG's sets (newest first, as PokeData orders them) with their codes, series, language and release dates, plus the complete language and series facets for that TCG. Only Pokemon has JAPANESE and CHINESE sets.",
+        "operationId": "pokedata-sets",
+        "parameters": [
+          {
+            "description": "Trading-card game; defaults to Pokemon",
+            "enum": [
+              "Pokemon",
+              "Magic the Gathering",
+              "Yugioh",
+              "One Piece",
+              "Digimon Card Game",
+              "Flesh and Blood",
+              "Union Arena",
+              "MetaZoo",
+              "Lorcana",
+              "Dragon Ball Super Fusion World",
+              "Gundam Card Game",
+              "Star Wars Unlimited",
+              "Sorcery Contested Realm",
+              "Dragon Ball Z TCG",
+              "Grand Archive"
+            ],
+            "in": "query",
+            "name": "tcg",
+            "type": "string",
+            "x-example": "Pokemon"
+          },
+          {
+            "description": "Set language filter",
+            "enum": [
+              "ENGLISH",
+              "JAPANESE",
+              "CHINESE"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string"
+          },
+          {
+            "description": "Exact series name from series_list (case-insensitive)",
+            "in": "query",
+            "name": "series",
+            "type": "string",
+            "x-example": "Scarlet & Violet"
+          },
+          {
+            "description": "Rows per page, 1-500; defaults to 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Zero-based offset; defaults to 0",
+            "in": "query",
+            "name": "offset",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.setsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PokeData sets for a trading-card game",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/sources": {
+      "get": {
+        "description": "Returns every numeric price-source code PokeData uses in statistics (Raw, PSA 1-10, TCGPlayer, CardMkt, eBay, CGC 1-10, BGS 1-10) with its label, grader, grade and currency. Stats and sales endpoints already label each row; use this to interpret or filter them.",
+        "operationId": "pokedata-sources",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.sourcesResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PokeData price-source codes",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    },
+    "/pokedata/tcgs": {
+      "get": {
+        "description": "Returns every trading-card game PokeData catalogs, the set languages each one has, and whether it has sealed products. Use a name as the tcg value for the sets and products endpoints.",
+        "operationId": "pokedata-tcgs",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/pokedata.tcgsResponseDoc"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List PokeData trading-card games",
+        "tags": [
+          "pokedata"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "pokedata"
+    }
+  ]
+}
