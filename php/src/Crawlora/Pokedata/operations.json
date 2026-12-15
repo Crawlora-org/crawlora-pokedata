@@ -1,0 +1,1172 @@
+{
+  "platform": "pokedata",
+  "operationCount": 18,
+  "operationIds": [
+    "pokedata-card-sales",
+    "pokedata-card-stats",
+    "pokedata-marketplace-listing",
+    "pokedata-marketplace-search",
+    "pokedata-portfolio",
+    "pokedata-portfolio-value",
+    "pokedata-portfolios",
+    "pokedata-product-sales",
+    "pokedata-product-stats",
+    "pokedata-products",
+    "pokedata-products-facets",
+    "pokedata-search",
+    "pokedata-set",
+    "pokedata-set-cards",
+    "pokedata-set-products",
+    "pokedata-sets",
+    "pokedata-sources",
+    "pokedata-tcgs"
+  ],
+  "methods": {
+    "card_sales": "pokedata-card-sales",
+    "card_stats": "pokedata-card-stats",
+    "marketplace_listing": "pokedata-marketplace-listing",
+    "marketplace_search": "pokedata-marketplace-search",
+    "portfolio": "pokedata-portfolio",
+    "portfolio_value": "pokedata-portfolio-value",
+    "portfolios": "pokedata-portfolios",
+    "product_sales": "pokedata-product-sales",
+    "product_stats": "pokedata-product-stats",
+    "products": "pokedata-products",
+    "products_facets": "pokedata-products-facets",
+    "search": "pokedata-search",
+    "set": "pokedata-set",
+    "set_cards": "pokedata-set-cards",
+    "set_products": "pokedata-set-products",
+    "sets": "pokedata-sets",
+    "sources": "pokedata-sources",
+    "tcgs": "pokedata-tcgs"
+  },
+  "operations": {
+    "pokedata-card-sales": {
+      "id": "pokedata-card-sales",
+      "method": "GET",
+      "path": "/pokedata/card/sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "card_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PokeData card ID",
+          "in": "query",
+          "name": "card_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 18079
+        },
+        {
+          "description": "Zero-based page, 0-1000; defaults to 0",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-card-stats": {
+      "id": "pokedata-card-stats",
+      "method": "GET",
+      "path": "/pokedata/card/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "card_ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated PokeData card IDs, up to 50",
+          "in": "query",
+          "name": "card_ids",
+          "required": true,
+          "type": "string",
+          "x-example": "18079,18080"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-marketplace-listing": {
+      "id": "pokedata-marketplace-listing",
+      "method": "GET",
+      "path": "/pokedata/marketplace/listing",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Listing UUID",
+          "in": "query",
+          "name": "listing_id",
+          "required": true,
+          "type": "string",
+          "x-example": "9cfa538c-e4b4-4520-8b38-50c93ca10352"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-marketplace-search": {
+      "id": "pokedata-marketplace-search",
+      "method": "GET",
+      "path": "/pokedata/marketplace/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, up to 200 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "charizard"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-portfolio": {
+      "id": "pokedata-portfolio",
+      "method": "GET",
+      "path": "/pokedata/portfolio",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "portfolio_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Portfolio id from pokedata-portfolios, or the full pokedata.io/u/<handle>/p/<portfolio_id> address",
+          "in": "query",
+          "name": "portfolio_id",
+          "required": true,
+          "type": "string",
+          "x-example": "SuBoezskRp-Ue-UvO5vqMA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-portfolio-value": {
+      "id": "pokedata-portfolio-value",
+      "method": "GET",
+      "path": "/pokedata/portfolio/value",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "portfolio_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Portfolio id from pokedata-portfolios, or the full pokedata.io/u/<handle>/p/<portfolio_id> address",
+          "in": "query",
+          "name": "portfolio_id",
+          "required": true,
+          "type": "string",
+          "x-example": "SuBoezskRp-Ue-UvO5vqMA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-portfolios": {
+      "id": "pokedata-portfolios",
+      "method": "GET",
+      "path": "/pokedata/portfolios",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "featured",
+            "value",
+            "views"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text over portfolio names, descriptions and handles, up to 200 characters; omit for the showcase list",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Ordering; defaults to featured",
+          "enum": [
+            "featured",
+            "value",
+            "views"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "views"
+        },
+        {
+          "description": "Page, from 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Portfolios per page, 1 to 100; defaults to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-product-sales": {
+      "id": "pokedata-product-sales",
+      "method": "GET",
+      "path": "/pokedata/product/sales",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PokeData product ID",
+          "in": "query",
+          "name": "product_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 569
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-product-stats": {
+      "id": "pokedata-product-stats",
+      "method": "GET",
+      "path": "/pokedata/product/stats",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_ids",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated PokeData product IDs, up to 50",
+          "in": "query",
+          "name": "product_ids",
+          "required": true,
+          "type": "string",
+          "x-example": "569"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-products": {
+      "id": "pokedata-products",
+      "method": "GET",
+      "path": "/pokedata/products",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcg",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "BATTLEBOX",
+            "BLISTERPACK",
+            "BOOSTERBOX",
+            "BOOSTERPACK",
+            "COLLECTIONBOX",
+            "COLLECTIONCHEST",
+            "DECK",
+            "DECKBUILDBOX",
+            "ELITETRAINERBOX",
+            "JUMBOPACK",
+            "LIMITEDSET",
+            "MISCELLANEOUS",
+            "PINCOLLECTION",
+            "PREMIUMTRAINERBOX",
+            "SHEET",
+            "SPECIALBOX",
+            "SPECIALPACK",
+            "SPECIALSET",
+            "STARTERSET",
+            "STARTPACK",
+            "TIN",
+            "TRAINERCARDCOLLECTION"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card game; omit for every TCG",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ],
+          "in": "query",
+          "name": "tcg",
+          "type": "string",
+          "x-example": "Pokemon"
+        },
+        {
+          "description": "Product language",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Product type",
+          "enum": [
+            "BATTLEBOX",
+            "BLISTERPACK",
+            "BOOSTERBOX",
+            "BOOSTERPACK",
+            "COLLECTIONBOX",
+            "COLLECTIONCHEST",
+            "DECK",
+            "DECKBUILDBOX",
+            "ELITETRAINERBOX",
+            "JUMBOPACK",
+            "LIMITEDSET",
+            "MISCELLANEOUS",
+            "PINCOLLECTION",
+            "PREMIUMTRAINERBOX",
+            "SHEET",
+            "SPECIALBOX",
+            "SPECIALPACK",
+            "SPECIALSET",
+            "STARTERSET",
+            "STARTPACK",
+            "TIN",
+            "TRAINERCARDCOLLECTION"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Release year, 1990-2100",
+          "in": "query",
+          "name": "year",
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Rows per page, 1-500; defaults to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Zero-based offset; defaults to 0",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-products-facets": {
+      "id": "pokedata-products-facets",
+      "method": "GET",
+      "path": "/pokedata/products/facets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcg",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card game; omit for every TCG",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ],
+          "in": "query",
+          "name": "tcg",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-search": {
+      "id": "pokedata-search",
+      "method": "GET",
+      "path": "/pokedata/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cards",
+            "products"
+          ]
+        },
+        {
+          "name": "tcg",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ]
+        },
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "secret",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "product_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "BATTLEBOX",
+            "BLISTERPACK",
+            "BOOSTERBOX",
+            "BOOSTERPACK",
+            "COLLECTIONBOX",
+            "COLLECTIONCHEST",
+            "DECK",
+            "DECKBUILDBOX",
+            "ELITETRAINERBOX",
+            "JUMBOPACK",
+            "LIMITEDSET",
+            "MISCELLANEOUS",
+            "PINCOLLECTION",
+            "PREMIUMTRAINERBOX",
+            "SHEET",
+            "SPECIALBOX",
+            "SPECIALPACK",
+            "SPECIALSET",
+            "STARTERSET",
+            "STARTPACK",
+            "TIN",
+            "TRAINERCARDCOLLECTION"
+          ]
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "name_asc",
+            "name_desc",
+            "release_date_desc",
+            "release_date_asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text, up to 200 characters; empty browses",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Index to search; defaults to cards",
+          "enum": [
+            "cards",
+            "products"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Trading-card game filter",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ],
+          "in": "query",
+          "name": "tcg",
+          "type": "string"
+        },
+        {
+          "description": "Language filter",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "PokeData set ID filter",
+          "in": "query",
+          "name": "set_id",
+          "type": "integer",
+          "x-example": 49
+        },
+        {
+          "description": "Cards only: secret rares (true) or not (false)",
+          "enum": [
+            "true",
+            "false"
+          ],
+          "in": "query",
+          "name": "secret",
+          "type": "string"
+        },
+        {
+          "description": "Products only: product type",
+          "enum": [
+            "BATTLEBOX",
+            "BLISTERPACK",
+            "BOOSTERBOX",
+            "BOOSTERPACK",
+            "COLLECTIONBOX",
+            "COLLECTIONCHEST",
+            "DECK",
+            "DECKBUILDBOX",
+            "ELITETRAINERBOX",
+            "JUMBOPACK",
+            "LIMITEDSET",
+            "MISCELLANEOUS",
+            "PINCOLLECTION",
+            "PREMIUMTRAINERBOX",
+            "SHEET",
+            "SPECIALBOX",
+            "SPECIALPACK",
+            "SPECIALSET",
+            "STARTERSET",
+            "STARTPACK",
+            "TIN",
+            "TRAINERCARDCOLLECTION"
+          ],
+          "in": "query",
+          "name": "product_type",
+          "type": "string"
+        },
+        {
+          "description": "Products only: release year, 1990-2100",
+          "in": "query",
+          "name": "year",
+          "type": "integer",
+          "x-example": 2025
+        },
+        {
+          "description": "Sort order; defaults to relevance",
+          "enum": [
+            "relevance",
+            "name_asc",
+            "name_desc",
+            "release_date_desc",
+            "release_date_asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Page, 1-100; defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, 1-100; defaults to 20",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-set": {
+      "id": "pokedata-set",
+      "method": "GET",
+      "path": "/pokedata/set",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PokeData set ID from /pokedata/sets",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 49
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-set-cards": {
+      "id": "pokedata-set-cards",
+      "method": "GET",
+      "path": "/pokedata/set/cards",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PokeData set ID from /pokedata/sets",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 49
+        },
+        {
+          "description": "Rows per page, 1-500; defaults to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Zero-based offset; defaults to 0",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-set-products": {
+      "id": "pokedata-set-products",
+      "method": "GET",
+      "path": "/pokedata/set/products",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "set_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PokeData set ID from /pokedata/sets",
+          "in": "query",
+          "name": "set_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 49
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-sets": {
+      "id": "pokedata-sets",
+      "method": "GET",
+      "path": "/pokedata/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tcg",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ]
+        },
+        {
+          "name": "series",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Trading-card game; defaults to Pokemon",
+          "enum": [
+            "Pokemon",
+            "Magic the Gathering",
+            "Yugioh",
+            "One Piece",
+            "Digimon Card Game",
+            "Flesh and Blood",
+            "Union Arena",
+            "MetaZoo",
+            "Lorcana",
+            "Dragon Ball Super Fusion World",
+            "Gundam Card Game",
+            "Star Wars Unlimited",
+            "Sorcery Contested Realm",
+            "Dragon Ball Z TCG",
+            "Grand Archive"
+          ],
+          "in": "query",
+          "name": "tcg",
+          "type": "string",
+          "x-example": "Pokemon"
+        },
+        {
+          "description": "Set language filter",
+          "enum": [
+            "ENGLISH",
+            "JAPANESE",
+            "CHINESE"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string"
+        },
+        {
+          "description": "Exact series name from series_list (case-insensitive)",
+          "in": "query",
+          "name": "series",
+          "type": "string",
+          "x-example": "Scarlet & Violet"
+        },
+        {
+          "description": "Rows per page, 1-500; defaults to 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Zero-based offset; defaults to 0",
+          "in": "query",
+          "name": "offset",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-sources": {
+      "id": "pokedata-sources",
+      "method": "GET",
+      "path": "/pokedata/sources",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "pokedata-tcgs": {
+      "id": "pokedata-tcgs",
+      "method": "GET",
+      "path": "/pokedata/tcgs",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
